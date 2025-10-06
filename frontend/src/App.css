@@ -1,0 +1,17 @@
+/* src/App.css */
+/* Ce fichier peut contenir des styles globaux qui s'appliquent à toute l'application,
+   en plus des variables CSS importées. */
+@import './styles/variables.css';
+
+/* Styles globaux pour le corps de l'application */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  min-height: 100vh;
+  background-color: var(--color-secondary); /* white */
+  font-family: sans-serif; /* Assure une police de secours */
+}

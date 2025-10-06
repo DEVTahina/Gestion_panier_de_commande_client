@@ -1,0 +1,112 @@
+/* src/components/LoginPage/LoginPage.css */
+@import '../../styles/variables.css';
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - var(--spacing-16) - var(--spacing-8)); /* Ajuster pour header/footer */
+  padding: var(--spacing-8);
+  background-color: var(--color-background-light);
+  position: relative; /* Ajouté pour positionner l'overlay si nécessaire, bien que fixed soit utilisé */
+}
+
+.login-form-card {
+  background-color: var(--color-secondary);
+  padding: var(--spacing-8);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 28rem; /* max-w-md */
+}
+
+.login-title {
+  font-size: var(--font-size-2xl);
+  font-weight: bold;
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-6);
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: var(--spacing-4);
+}
+
+.form-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-2);
+}
+
+.form-input {
+  width: 100%;
+  padding: var(--spacing-2);
+  border: 1px solid var(--color-text-lightest);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-base);
+  color: var(--color-text-dark);
+  outline: none;
+  transition: border-color var(--transition-duration), box-shadow var(--transition-duration);
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary-light);
+}
+
+.login-button {
+  width: 100%;
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  padding: var(--spacing-3);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition-duration);
+}
+
+.login-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.login-error {
+  color: var(--color-red-600);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  margin-top: var(--spacing-4);
+}
+
+.login-link-text {
+  text-align: center;
+  margin-top: var(--spacing-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-medium);
+}
+
+.login-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+/* NOUVEAUX STYLES POUR L'OVERLAY DE CHARGEMENT */
+.loading-overlay {
+  position: fixed; /* Positionne l'overlay par rapport à la fenêtre */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent noir */
+  display: flex;
+  justify-content: center; /* Centre horizontalement */
+  align-items: center;   /* Centre verticalement */
+  z-index: 9999; /* Assure que l'overlay est au-dessus de tout le reste */
+}

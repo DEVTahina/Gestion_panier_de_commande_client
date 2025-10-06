@@ -1,0 +1,148 @@
+/* src/components/UserProfile/UserProfile.css */
+@import '../../styles/variables.css';
+
+.user-profile-container {
+  max-width: 960px; /* Largeur similaire au tableau de l'image */
+  margin: var(--spacing-8) auto;
+  padding: var(--spacing-6);
+  background-color: var(--color-background-light); /* Fond clair pour la page */
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg); /* Ombre plus prononcée pour le conteneur principal */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6); /* Espacement entre le header et la carte de profil */
+}
+
+.profile-header-section {
+  text-align: left; /* Aligne le titre à gauche comme dans l'image */
+  padding-bottom: var(--spacing-4);
+  border-bottom: 1px solid var(--color-text-lightest); /* Ligne de séparation */
+  margin-bottom: var(--spacing-4);
+}
+
+.profile-title {
+  font-size: var(--font-size-3xl);
+  font-weight: bold;
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-2);
+}
+
+.profile-role {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-medium);
+}
+
+.profile-card {
+  background-color: var(--color-secondary); /* Fond blanc pour la carte */
+  padding: var(--spacing-8);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md); /* Ombre plus douce pour la carte interne */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8); /* Espacement entre les sections de la carte */
+}
+
+.profile-section {
+  border: 1px solid var(--color-text-lightest); /* Bordure fine autour de chaque section */
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-6);
+  background-color: var(--color-background-light); /* Fond légèrement plus foncé pour les sections */
+  box-shadow: var(--shadow-sm); /* Petite ombre pour chaque section */
+}
+
+.section-title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-4);
+  padding-bottom: var(--spacing-2);
+  border-bottom: 1px solid var(--color-text-lightest);
+}
+
+.profile-detail-item {
+  display: flex;
+  justify-content: space-between; /* Aligne label à gauche et valeur à droite */
+  align-items: center;
+  padding: var(--spacing-2) 0;
+  font-size: var(--font-size-base);
+  color: var(--color-text-dark);
+}
+
+.detail-label {
+  font-weight: 500;
+  color: var(--color-text-medium);
+  min-width: 8rem; /* Assure un alignement pour les labels */
+}
+
+.detail-value {
+  flex-grow: 1; /* Permet à la valeur de prendre l'espace restant */
+  text-align: right; /* Aligne la valeur à droite */
+  word-break: break-word; /* Gère les longues chaînes sans débordement */
+}
+
+.profile-actions {
+  display: flex;
+  gap: var(--spacing-4);
+  justify-content: center; /* Centre les boutons d'action */
+  margin-top: var(--spacing-6);
+}
+
+.profile-action-button {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--border-radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition-duration);
+}
+
+.profile-action-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.profile-action-button.secondary-button {
+  background-color: var(--color-text-light); /* Couleur secondaire pour d'autres actions */
+}
+
+.profile-action-button.secondary-button:hover {
+  background-color: var(--color-text-medium);
+}
+
+
+.error-message, .message {
+  color: var(--color-red-600);
+  font-size: var(--font-size-base);
+  margin-top: var(--spacing-4);
+  text-align: center;
+}
+.message {
+  color: var(--color-text-medium);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .profile-container {
+    padding: var(--spacing-4);
+  }
+  .profile-detail-item {
+    flex-direction: column; /* Empile label et valeur sur petits écrans */
+    align-items: flex-start;
+    text-align: left;
+  }
+  .detail-label {
+    min-width: unset; /* Annule le min-width */
+    margin-bottom: var(--spacing-1);
+  }
+  .detail-value {
+    text-align: left;
+  }
+  .profile-actions {
+    flex-direction: column; /* Empile les boutons */
+    align-items: center;
+  }
+  .profile-action-button {
+    width: 100%; /* Les boutons prennent toute la largeur */
+  }
+}

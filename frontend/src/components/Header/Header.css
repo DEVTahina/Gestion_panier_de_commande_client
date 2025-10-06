@@ -1,0 +1,142 @@
+/* src/components/Header/Header.css */
+@import '../../styles/variables.css';
+
+.header-container {
+  max-width: 90%;
+  height: 60px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: var(--spacing-5); /* py-5 */
+  padding-bottom: var(--spacing-5); /* py-5 */
+  padding-left: var(--spacing-20); /* px-4 */
+  padding-right: var(--spacing-48); /* px-4 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* Styles pour la barre de navigation sticky et l'ombre */
+  position: sticky; /* Rend le header "collant" */
+  top: 0; /* Le fait coller en haut de la fenêtre */
+  background-color: var(--color-secondary); /* S'assure que le fond est blanc lors du scroll */
+  z-index: 100; /* Assure que le header reste au-dessus des autres éléments */
+  box-shadow: var(--shadow-xl); /* Ajoute une ombre subtile en bas */
+  transition: box-shadow 0.3s ease-in-out; /* Ajoute une transition pour l'ombre si elle change */
+}
+
+.header-logo {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.header-logo-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  text-decoration: none;
+  color: inherit;
+}
+
+.header-nav {
+  display: none; /* Masqué par défaut pour les petits écrans */
+  gap: var(--spacing-8);
+  /* NOUVEAUX STYLES POUR LA NAVIGATION */
+  justify-content: flex-end; /* Aligne les liens vers la droite dans l'espace alloué */
+  align-items: center; /* Centre verticalement les éléments de la nav */
+}
+
+.header-nav-link {
+  color: var(--color-text-medium);
+  cursor: pointer;
+  transition: color var(--transition-duration), background-color var(--transition-duration), border-radius var(--transition-duration);
+  text-decoration: none;
+  /* NOUVEAUX STYLES POUR LA CONSISTANCE VISUELLE AVEC LES BOUTONS */
+  padding: var(--spacing-2) var(--spacing-2); /* Ajoute le même padding que les boutons */
+  border-radius: var(--border-radius-md); /* Pour que les liens aient aussi des bords arrondis */
+  white-space: nowrap; /* Empêche le texte de se casser */
+}
+
+.header-nav-link:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-lighter); /* Un léger fond au survol pour les liens classiques */
+}
+
+.header-nav-link.active {
+  font-weight: 600;
+  color: var(--color-primary); /* Met en évidence le lien actif */
+  /* Peut-être un petit soulignement ou une couleur de fond pour l'actif */
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: calc(var(--spacing-2) - 2px); /* Ajuste le padding pour la bordure */
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.header-icon-button {
+  color: var(--color-text-medium);
+  cursor: pointer;
+  transition: color var(--transition-duration);
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-icon-button:hover {
+  color: var(--color-primary);
+}
+/* Nouvel espacement pour l'icône utilisateur lorsqu'elle est un lien */
+.user-profile-icon {
+    margin-right: var(--spacing-4); /* Ajoute un espace à droite de l'icône utilisateur */
+}
+.cart-badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  font-size: var(--font-size-xs);
+  border-radius: var(--border-radius-full);
+  height: 1.25rem;
+  width: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-button-link {
+  /* Styles par défaut : bouton rempli avec texte blanc, bordure transparente */
+  background-color: var(--color-primary); /* Couleur de fond principale */
+  color: var(--color-secondary); /* Texte blanc */
+  padding: var(--spacing-2) var(--spacing-4); /* Padding pour l'aspect bouton */
+  border-radius: var(--border-radius-md); /* Bords arrondis */
+  border: 1px solid transparent; /* Bordure transparente par défaut pour la transition */
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap; /* Empêche le texte de se casser sur plusieurs lignes */
+  transition: all var(--transition-duration) ease-in-out; /* Transition douce pour tous les changements */
+  cursor: pointer;
+}
+
+.header-button-link:hover {
+  /* Styles au survol : fond transparent, texte de couleur principale, bordure de la couleur principale */
+  background-color: transparent; /* Supprime le fond */
+  color: var(--color-primary); /* Change la couleur du texte à la couleur principale */
+  border: 1px solid var(--color-primary); /* Ajoute une bordure de la couleur principale */
+}
+
+.user-profile-icon {
+    margin-right: var(--spacing-4); /* Ajoute un espace à droite de l'icône utilisateur */
+}
+/* Responsive pour les écrans plus grands */
+@media (min-width: 768px) { /* md: */
+  .header-nav {
+    display: flex;
+  }
+}

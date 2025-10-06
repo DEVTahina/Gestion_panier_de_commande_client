@@ -1,0 +1,97 @@
+/* src/components/RegisterPage/RegisterPage.css */
+@import '../../styles/variables.css';
+
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - var(--spacing-16) - var(--spacing-8)); /* Ajuster pour header/footer */
+  padding: var(--spacing-8);
+  background-color: var(--color-background-light);
+}
+
+.register-form-card {
+  background-color: var(--color-secondary);
+  padding: var(--spacing-8);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 28rem; /* max-w-md */
+}
+
+.register-title {
+  font-size: var(--font-size-2xl);
+  font-weight: bold;
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-6);
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: var(--spacing-4);
+}
+
+.form-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-2);
+}
+
+.form-input {
+  width: 100%;
+  padding: var(--spacing-2);
+  border: 1px solid var(--color-text-lightest);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-base);
+  color: var(--color-text-dark);
+  outline: none;
+  transition: border-color var(--transition-duration), box-shadow var(--transition-duration);
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary-light);
+}
+
+.register-button {
+  width: 100%;
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  padding: var(--spacing-3);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition-duration);
+}
+
+.register-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.register-error {
+  color: var(--color-red-600);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  margin-top: var(--spacing-4);
+}
+
+.register-link-text {
+  text-align: center;
+  margin-top: var(--spacing-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-medium);
+}
+
+.register-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}

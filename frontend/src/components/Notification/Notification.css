@@ -1,0 +1,106 @@
+/* src/components/Notification/Notification.css */
+@import '../../styles/variables.css';
+
+.notification-container {
+  position: fixed; /* Fixed position relative to the viewport */
+  top: var(--header-height, 4rem); /* Adjust based on your header's height. Using a CSS variable for flexibility */
+  left: 50%; /* Center horizontally */
+  transform: translateX(-50%); /* Adjust to true center */
+  width: 95%; /* Increased width for larger presence */
+  max-width: 800px; /* Increased max width for larger screens */
+  z-index: 1001; /* Ensure it's above other content, including modals */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3); /* Space between multiple notifications */
+  padding: var(--spacing-4); /* Padding around the container itself */
+  pointer-events: none; /* Allows clicks to pass through the container to elements below */
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  margin-top: 2rem;
+  justify-content: space-between;
+  padding: var(--spacing-4) var(--spacing-8); /* Increased padding inside the notification box */
+  border-radius: var(--border-radius-lg); /* Rounded corners */
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  box-shadow: var(--shadow-lg); /* Prominent shadow */
+  pointer-events: auto; /* Re-enable clicks for the individual notification */
+  /* Animation for showing/hiding */
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.notification-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.notification-item.hide {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+
+/* Specific styles for each notification type */
+.notification-danger {
+  background-color: var(--color-red-100);
+  color: var(--color-red-600);
+  border-color: var(--color-red-600);
+}
+
+.notification-success {
+  background-color: #dcfce7; /* green-100 */
+  color: #16a34a; /* green-700 */
+  border-color: #16a34a;
+}
+
+.notification-info {
+  background-color: #e0e7ff; /* indigo-100 */
+  color: #4338ca; /* indigo-700 */
+  border-color: #4338ca;
+}
+
+.notification-warning {
+  background-color: #fffbeb; /* amber-100 */
+  color: #d97706; /* amber-700 */
+  border-color: #d97706;
+}
+
+.notification-text {
+  flex-grow: 1; /* Allows text to take available space */
+  margin-right: var(--spacing-4); /* Space before the close button */
+}
+
+.notification-close-btn {
+  background: none;
+  border: none;
+  font-size: var(--font-size-xl);
+  font-weight: bold;
+  cursor: pointer;
+  color: inherit; /* Inherit color from parent notification type */
+  opacity: 0.7;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.notification-close-btn:hover {
+  opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .notification-container {
+    width: 98%; /* Even more width on very small screens */
+    top: calc(var(--header-height, 4rem) + var(--spacing-4)); /* Push down a bit more */
+    padding: var(--spacing-2); /* Slightly less padding on container for small screens */
+  }
+  .notification-item {
+    padding: var(--spacing-4) var(--spacing-6); /* Adjusted padding for small screens */
+    font-size: var(--font-size-sm);
+  }
+  .notification-close-btn {
+    font-size: var(--font-size-lg);
+  }
+}

@@ -1,0 +1,621 @@
+/* src/components/AdminDashboard/AdminDashboard.css */
+@import '../../styles/variables.css'; /* Importe les variables CSS globales */
+
+/* Nouvelles variables de couleur spécifiques au dashboard */
+:root {
+  --dashboard-bg: #f8f9fa; /* Presque blanc, très léger gris */
+  --card-bg: #ffffff;
+  --dark-blue: #0A1D37;
+  --light-blue: #D0D5DC;
+  --orange-accent: #f59e0b; /* Garde la couleur primaire existante */
+  --text-dark-blue: #1f2937;
+  --text-light-gray: #6b7280;
+  --border-color: #e5e7eb; /* Gris très clair pour les bordures/lignes de séparation */
+
+  /* Ombres plus modernes */
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+
+/* Conteneur principal du tableau de bord */
+.admin-dashboard-container {
+  max-width: 1400px; /* Plus large pour accueillir plus de contenu */
+  margin: var(--spacing-8) auto;
+  padding: var(--spacing-8);
+  background-color: var(--dashboard-bg);
+  border-radius: var(--border-radius-xl); /* Bords plus arrondis */
+  box-shadow: var(--shadow-medium); /* Ombre plus prononcée */
+  animation: fadeInScale 0.8s ease-out forwards; /* Animation d'entrée */
+}
+
+/* Titres */
+.admin-dashboard-title {
+  font-size: var(--font-size-4xl); /* Plus grand titre */
+  font-weight: 800; /* Extra bold */
+  color: var(--dark-blue);
+  margin-bottom: var(--spacing-8);
+  text-align: center;
+}
+
+.admin-welcome-text {
+  text-align: center;
+  font-size: var(--font-size-lg);
+  color: var(--text-light-gray);
+  margin-bottom: var(--spacing-8);
+}
+
+.admin-dashboard-section-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text-dark-blue);
+  margin-top: var(--spacing-12);
+  margin-bottom: var(--spacing-6);
+  text-align: left;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: var(--spacing-3);
+}
+
+/* Grille des cartes KPI (Key Performance Indicators) */
+.kpi-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr); /* Par défaut une colonne pour mobile */
+  gap: var(--spacing-6);
+  margin-bottom: var(--spacing-12);
+}
+
+.kpi-card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-6);
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Aligne le contenu à gauche */
+  justify-content: space-between;
+  height: 120px; /* Hauteur fixe pour la cohérence */
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; /* Animation au survol */
+}
+
+.kpi-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.kpi-card-earning {
+  background-color: var(--dark-blue);
+  color: var(--card-bg); /* Texte blanc pour la carte d'Earning */
+}
+
+.kpi-card-earning .kpi-icon {
+  color: var(--orange-accent); /* Icône orange sur fond bleu foncé */
+}
+
+.kpi-icon-wrapper {
+  background-color: rgba(255, 255, 255, 0.1); /* Fond semi-transparent pour les icônes */
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-2);
+  margin-bottom: var(--spacing-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpi-icon {
+  font-size: var(--font-size-xl);
+  color: var(--orange-accent); /* Couleur primaire pour les icônes sur les cartes claires */
+}
+
+.kpi-card-earning .kpi-icon {
+  color: var(--orange-accent); /* Spécifique pour la carte earning */
+}
+
+.kpi-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-light-gray);
+  margin-bottom: var(--spacing-1);
+}
+
+.kpi-card-earning .kpi-label {
+  color: var(--light-blue); /* Texte clair sur fond bleu foncé */
+}
+
+.kpi-value {
+  font-size: var(--font-size-3xl); /* Grande taille pour la valeur */
+  font-weight: 700;
+  color: var(--text-dark-blue);
+}
+
+.kpi-card-earning .kpi-value {
+  color: var(--card-bg); /* Valeur blanche sur fond bleu foncé */
+}
+
+/* Grille principale pour les graphiques et widgets */
+.main-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr); /* Par défaut une colonne pour mobile */
+  gap: var(--spacing-6);
+}
+
+.chart-card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-subtle);
+  padding: var(--spacing-6);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.chart-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+}
+
+.chart-card-large {
+  min-height: 400px; /* Grande hauteur pour les graphiques */
+}
+
+.chart-card-small {
+  min-height: 300px; /* Plus petite hauteur pour les autres widgets */
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-4);
+  padding-bottom: var(--spacing-2);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.chart-header-center {
+  justify-content: center;
+}
+
+.chart-title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-dark-blue);
+}
+
+.chart-value-display {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--orange-accent);
+}
+
+.chart-action-button {
+  background-color: var(--orange-accent);
+  color: var(--card-bg);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.chart-action-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.chart-content {
+  flex-grow: 1; /* Permet au contenu de prendre l'espace disponible */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centre le contenu verticalement si pas assez de données */
+}
+
+.no-data-message, .placeholder-text {
+  text-align: center;
+  color: var(--text-light-gray);
+  font-size: var(--font-size-base);
+  padding: var(--spacing-4);
+}
+
+/* Styles spécifiques au Pie Chart */
+.pie-chart-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pie-chart-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 250px; /* Limite la taille du graphique */
+  height: 250px;
+  margin-bottom: var(--spacing-4);
+}
+
+.pie-chart-center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none; /* Empêche d'interférer avec le clic sur le graphique */
+}
+
+.pie-percentage {
+  font-size: var(--font-size-4xl); /* Très grande taille */
+  font-weight: 800;
+  color: var(--dark-blue);
+  line-height: 1; /* Réduit l'interligne */
+}
+
+.pie-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-light-gray);
+  margin-top: var(--spacing-1);
+}
+
+.pie-chart-legend-custom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3) var(--spacing-6); /* Espacement entre les éléments de légende */
+  justify-content: center;
+  margin-top: var(--spacing-4);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.legend-color-box {
+  width: var(--spacing-3);
+  height: var(--spacing-3);
+  border-radius: var(--border-radius-sm); /* Petits carrés */
+  margin-right: var(--spacing-2);
+}
+
+.legend-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-light-gray);
+}
+
+/* Area Chart Placeholder */
+.area-chart-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-6);
+  text-align: center;
+}
+
+.area-chart-legend {
+  display: flex;
+  gap: var(--spacing-6);
+  margin-top: var(--spacing-4);
+}
+
+.bg-orange { background-color: var(--orange-accent); }
+.bg-blue { background-color: var(--dark-blue); }
+
+
+/* Calendar Placeholder */
+.calendar-placeholder {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1; /* Permet de prendre l'espace disponible */
+}
+
+.dummy-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-1);
+  font-size: var(--font-size-sm);
+  color: var(--text-dark-blue);
+  margin-top: var(--spacing-4);
+}
+
+.dummy-calendar-grid span {
+  padding: var(--spacing-2);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--dashboard-bg);
+}
+
+.dummy-calendar-grid span:nth-child(-n+7) { /* Jours de la semaine */
+  font-weight: 600;
+  color: var(--text-light-gray);
+}
+
+.dummy-calendar-grid .today {
+  background-color: var(--orange-accent);
+  color: var(--card-bg);
+  font-weight: bold;
+}
+
+.quick-link-button {
+  background-color: var(--dark-blue);
+  color: var(--card-bg);
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--border-radius-md);
+  font-weight: 600;
+  text-decoration: none;
+  display: block;
+  width: 80%; /* Ajuste la largeur */
+  text-align: center;
+  margin-top: var(--spacing-4);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.quick-link-button:hover {
+  background-color: var(--text-dark-blue);
+}
+
+
+/* Anciens styles de navigation rapide, ajustés pour le nouveau thème */
+.admin-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--spacing-6);
+  margin-top: var(--spacing-8);
+  margin-bottom: var(--spacing-8);
+}
+
+.admin-nav-card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-subtle);
+  padding: var(--spacing-6);
+  text-align: center;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.admin-nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+}
+
+.admin-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-dark-blue);
+}
+
+.admin-nav-icon {
+  font-size: var(--font-size-3xl);
+  color: var(--orange-accent);
+  margin-bottom: var(--spacing-3);
+}
+
+.admin-nav-text {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+/* Styles d'erreur généraux */
+.error-message {
+  color: var(--color-red-600);
+  background-color: var(--color-red-100);
+  border: 1px solid var(--color-red-600);
+  padding: var(--spacing-4);
+  border-radius: var(--border-radius-md);
+  margin: var(--spacing-6) auto;
+  text-align: center;
+}
+
+
+/*Calandar styles */
+/* src/AdminDashboard.css */
+
+/* Styles généraux du tableau de bord (déjà existants ou à définir) */
+.admin-dashboard-container {
+  /* Exemple de styles qui remplaceraient Tailwind: */
+  padding: 1.5rem; /* p-6 */
+  background-color: #f3f4f6; /* bg-gray-100 */
+  min-height: 100vh;
+}
+
+.chart-card {
+  background-color: #fff;
+  border-radius: 0.75rem; /* rounded-xl */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+  padding: 1.5rem; /* p-6 */
+}
+
+/* Styles spécifiques au contenu du calendrier */
+.calendar-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 1rem; /* p-4 */
+}
+
+.calendar-widget {
+  width: 100%;
+  max-width: 320px; /* max-w-xs */
+  background-color: #fff;
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* shadow-md */
+  padding: 1rem; /* p-4 */
+}
+
+.calendar-header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem; /* mb-3 */
+}
+
+.calendar-nav-button {
+  padding: 0.5rem; /* p-2 */
+  border-radius: 9999px; /* rounded-full */
+  background-color: transparent; /* Pour éviter un fond par défaut */
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out; /* transition-colors duration-200 */
+}
+
+.calendar-nav-button:hover {
+  background-color: #f3f4f6; /* hover:bg-gray-200 */
+}
+
+.calendar-nav-icon {
+  color: #4b5563; /* text-gray-600 */
+  font-size: 1rem; /* size du Font Awesome icon */
+}
+
+.calendar-month-year {
+  font-size: 1.125rem; /* text-lg */
+  font-weight: 600; /* font-semibold */
+  color: #1f2937; /* text-gray-800 */
+  text-transform: capitalize; /* capitalize */
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+  color: #6b7280; /* text-gray-500 */
+  margin-bottom: 0.5rem; /* mb-2 */
+}
+
+.calendar-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.875rem; /* text-sm */
+}
+
+.calendar-day-cell {
+  padding: 0.5rem; /* p-2 */
+  border-radius: 9999px; /* rounded-full */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-day-cell.calendar-day-empty {
+  color: #d1d5db; /* text-gray-300 */
+}
+
+.calendar-day-cell.calendar-day-active {
+  color: #1f2937; /* text-gray-800 */
+  transition: background-color 0.2s ease-in-out;
+}
+
+.calendar-day-cell.calendar-day-active:hover {
+  background-color: #f3f4f6; /* hover:bg-gray-100 */
+}
+
+.calendar-day-cell.calendar-day-today {
+  background-color: #3b82f6; /* bg-blue-500 */
+  color: #ffffff; /* text-white */
+  font-weight: 700; /* font-bold */
+}
+
+/* Styles pour la section des liens rapides */
+.quick-links-section {
+  width: 100%;
+  margin-top: 1rem; /* mt-4 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quick-link-button {
+  font-weight: 700; /* font-bold */
+  padding: 0.5rem 1rem; /* py-2 px-4 */
+  border-radius: 0.5rem; /* rounded-lg */
+  transition: background-color 0.3s ease-in-out; /* transition duration-300 */
+  margin-bottom: 0.5rem; /* mb-2 */
+  width: 100%; /* w-full */
+  text-align: center; /* text-center */
+  text-decoration: none; /* remove underline for links */
+  display: block; /* ensure it takes full width */
+}
+
+.quick-link-button.product-link {
+  background-color: #2563eb; /* bg-blue-600 */
+  color: #ffffff; /* text-white */
+}
+
+.quick-link-button.product-link:hover {
+  background-color: #1d4ed8; /* hover:bg-blue-700 */
+}
+
+.quick-link-button.order-link {
+  background-color: #16a34a; /* bg-green-600 */
+  color: #ffffff; /* text-white */
+}
+
+.quick-link-button.order-link:hover {
+  background-color: #15803d; /* hover:bg-green-700 */
+}
+
+
+/* Responsive adjustments */
+@media (min-width: 640px) { /* Equivalent à sm: */
+  .kpi-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .main-dashboard-grid {
+    grid-template-columns: repeat(1, 1fr); /* Pour les mobiles/tablettes, une colonne */
+  }
+  .admin-nav-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) { /* Equivalent à md: */
+  .main-dashboard-grid {
+    grid-template-columns: 2fr 1fr; /* Deux colonnes, 2/3 et 1/3 */
+    grid-template-rows: auto auto; /* Permet aux lignes de s'ajuster */
+  }
+  .chart-card-large {
+    grid-column: span 1; /* Prend 1 colonne sur les écrans plus grands */
+  }
+  .chart-card-small {
+    grid-column: span 1;
+  }
+  /* Ajustement spécifique pour les positions dans la grille */
+  .main-dashboard-grid > div:nth-child(1) { /* Bar chart */
+    grid-column: 1 / 2; /* Première colonne */
+    grid-row: 1 / 2; /* Première ligne */
+  }
+  .main-dashboard-grid > div:nth-child(2) { /* Pie chart */
+    grid-column: 2 / 3; /* Deuxième colonne */
+    grid-row: 1 / 2; /* Première ligne */
+  }
+  .main-dashboard-grid > div:nth-child(3) { /* Area chart */
+    grid-column: 1 / 2; /* Première colonne */
+    grid-row: 2 / 3; /* Deuxième ligne */
+  }
+  .main-dashboard-grid > div:nth-child(4) { /* Calendar */
+    grid-column: 2 / 3; /* Deuxième colonne */
+    grid-row: 2 / 3; /* Deuxième ligne */
+  }
+}
+
+@media (min-width: 1024px) { /* Equivalent à lg: */
+  .kpi-cards-grid {
+    grid-template-columns: repeat(4, 1fr); /* Quatre colonnes pour les KPI */
+  }
+  .main-dashboard-grid {
+    grid-template-columns: 2fr 1fr; /* Maintient 2/3 et 1/3 */
+  }
+  .admin-nav-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

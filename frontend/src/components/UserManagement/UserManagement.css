@@ -1,0 +1,212 @@
+/* src/components/UserManagement/UserManagement.css */
+@import '../../styles/variables.css'; /* Importe les variables globales */
+
+.user-management-container {
+  max-width: 1280px;
+  margin: var(--spacing-8) auto;
+  padding: var(--spacing-4);
+  background-color: var(--color-secondary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.user-management-title {
+  font-size: var(--font-size-3xl);
+  font-weight: bold;
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-8);
+  text-align: center;
+}
+
+.add-user-button {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--border-radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition-duration);
+  margin-bottom: var(--spacing-6);
+  display: block; /* Pour centrer le bouton si souhaité */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.add-user-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--spacing-6);
+  background-color: var(--color-secondary); /* Fond blanc pour le tableau */
+  border-radius: var(--border-radius-md);
+  overflow: hidden; /* Pour que les coins arrondis fonctionnent bien */
+  box-shadow: var(--shadow-sm); /* Légère ombre pour le tableau */
+}
+
+.user-table th, .user-table td {
+  border: 1px solid var(--color-background-light); /* Bordures légères */
+  padding: var(--spacing-3);
+  text-align: left;
+  font-size: var(--font-size-sm);
+}
+
+.user-table th {
+  background-color: var(--color-background-light); /* En-tête légèrement grisé */
+  color: var(--color-text-dark);
+  font-weight: 600;
+  text-transform: uppercase; /* Majuscules pour les titres de colonnes */
+}
+
+.user-table td {
+  color: var(--color-text-medium);
+}
+
+.action-buttons {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.edit-button, .delete-button {
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  border: none;
+  font-size: var(--font-size-sm);
+  transition: background-color var(--transition-duration);
+}
+
+.edit-button {
+  background-color: #3b82f6; /* blue-500 */
+  color: var(--color-secondary);
+}
+
+.edit-button:hover {
+  background-color: #2563eb; /* blue-600 */
+}
+
+.delete-button {
+  background-color: var(--color-red-600);
+  color: var(--color-secondary);
+}
+
+.delete-button:hover {
+  background-color: #ef4444; /* red-500 */
+}
+
+/* Styles pour la modale (copiés et adaptés des modales existantes) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--color-secondary);
+  padding: var(--spacing-8);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 32rem; /* max-w-lg */
+  position: relative;
+}
+
+.modal-close-button {
+  position: absolute;
+  top: var(--spacing-4);
+  right: var(--spacing-4);
+  background: none;
+  border: none;
+  font-size: var(--font-size-2xl);
+  cursor: pointer;
+  color: var(--color-text-light);
+}
+
+.modal-title {
+  font-size: var(--font-size-2xl);
+  font-weight: bold;
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-6);
+  text-align: center;
+}
+
+.modal-form-group {
+  margin-bottom: var(--spacing-4);
+}
+
+.modal-form-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-2);
+  text-align: left  ;
+}
+
+.modal-form-input, .modal-form-textarea, .modal-form-select {
+  width: 100%;
+  padding: var(--spacing-2);
+  border: 1px solid var(--color-text-lightest);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-base);
+  color: var(--color-text-dark);
+  outline: none;
+  transition: border-color var(--transition-duration), box-shadow var(--transition-duration);
+}
+
+.modal-form-input:focus, .modal-form-textarea:focus, .modal-form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary-light);
+}
+
+.modal-form-textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-6);
+}
+
+.modal-submit-button {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--border-radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition-duration);
+}
+
+.modal-submit-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.modal-cancel-button {
+  background-color: var(--color-text-light);
+  color: var(--color-secondary);
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--border-radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition-duration);
+}
+
+.modal-cancel-button:hover {
+  background-color: var(--color-text-medium);
+}

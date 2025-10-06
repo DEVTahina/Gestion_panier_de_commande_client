@@ -1,0 +1,297 @@
+/* src/components/InvoiceView/InvoiceView.css */
+@import '../../styles/variables.css';
+
+.invoice-container {
+  max-width: 900px; /* Augmenter la largeur pour une meilleure mise en page */
+  margin: var(--spacing-8) auto;
+  padding: var(--spacing-10); /* Plus de rembourrage pour l'espace */
+  background-color: var(--color-secondary); /* Fond blanc */
+  border-radius: var(--border-radius-xl); /* Bords arrondis pour un look doux */
+  box-shadow: var(--shadow-2xl); /* Ombre plus profonde pour un effet "flottant" */
+  font-family: 'Inter', sans-serif; /* Police moderne et lisible */
+  color: var(--color-text-dark); /* Couleur de texte par défaut */
+  line-height: 1.6; /* Améliorer la lisibilité du texte */
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-8);
+  padding-bottom: var(--spacing-4);
+  border-bottom: 3px solid var(--color-primary); /* Ligne de séparation épaisse */
+}
+
+.invoice-title {
+  font-size: var(--font-size-4xl); /* Titre plus grand et impactant */
+  font-weight: 800; /* Extra bold */
+  color: var(--color-primary); /* Couleur primaire pour le titre */
+  margin-bottom: var(--spacing-2);
+  letter-spacing: -0.05em; /* Léger resserrement des lettres */
+}
+
+.invoice-subtitle {
+  font-size: var(--font-size-lg); /* Taille de police pour la date */
+  color: var(--color-text-medium);
+}
+
+.invoice-details {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-8); /* Espacement entre les colonnes "De" et "À" */
+  margin-bottom: var(--spacing-8);
+  padding: var(--spacing-6);
+  background-color: var(--color-background-light); /* Fond légèrement grisé pour les détails */
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm); /* Légère ombre pour cette section */
+}
+
+.invoice-details > div {
+  flex: 1; /* Permet aux div de prendre un espace égal */
+}
+
+.invoice-details p {
+  margin-bottom: var(--spacing-1);
+  font-size: var(--font-size-base);
+  color: var(--color-text-dark);
+}
+
+.invoice-details p strong {
+  font-weight: 700;
+  color: var(--color-primary-hover); /* Couleur plus foncée pour les labels "De/À" */
+}
+
+.invoice-section-title {
+  font-size: var(--font-size-2xl); /* Titre de section plus grand */
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin-top: var(--spacing-8);
+  margin-bottom: var(--spacing-4);
+  padding-bottom: var(--spacing-2);
+  border-bottom: 2px dashed var(--color-text-lightest); /* Ligne pointillée */
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: separate; /* Permet les border-radius sur la table */
+  border-spacing: 0;
+  margin-top: var(--spacing-6);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden; /* Important pour que les coins arrondis soient visibles */
+  box-shadow: var(--shadow-md); /* Ombre sur le tableau */
+}
+
+.invoice-table th, .invoice-table td {
+  padding: var(--spacing-4); /* Rembourrage uniforme pour les cellules */
+  text-align: left;
+  font-size: var(--font-size-base);
+  border-bottom: 1px solid var(--color-background-light); /* Séparateur de ligne */
+}
+
+.invoice-table thead th {
+  background-color: var(--color-primary-lighter); /* Fond pour l'en-tête du tableau */
+  color: var(--color-primary-hover);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.invoice-table tbody tr:nth-child(even) {
+  background-color: var(--color-background-light); /* Bandes alternées pour la lisibilité */
+}
+
+.invoice-table tbody tr:last-child td {
+  border-bottom: none; /* Pas de bordure sous la dernière ligne */
+}
+
+.invoice-table tfoot td {
+  background-color: var(--color-background-light);
+  font-weight: 700;
+}
+
+.invoice-totals {
+  width: 100%;
+  min-width: 350px; /* Aligner la section des totaux à droite */
+  margin-left: auto;
+  margin-top: var(--spacing-8);
+  padding-top: var(--spacing-4);
+  border-top: 2px solid var(--color-primary); /* Ligne de séparation pour les totaux */
+}
+
+.invoice-totals tbody tr td {
+  padding: var(--spacing-2) 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-dark);
+}
+
+.invoice-totals tbody tr:last-child td {
+  font-size: var(--font-size-2xl); /* Total final plus grand */
+  font-weight: bold;
+  color: var(--color-primary-hover);
+  border-top: 1px dashed var(--color-text-lightest); /* Ligne pointillée sous le total */
+  padding-top: var(--spacing-3);
+  margin-top: var(--spacing-3);
+}
+
+.invoice-totals td:first-child {
+  text-align: left;
+  padding-right: var(--spacing-4);
+}
+
+.invoice-totals td:last-child {
+  text-align: right;
+  padding-left: var(--spacing-4);
+}
+
+.print-button {
+  display: block; /* Centrer le bouton */
+  margin: var(--spacing-8) auto;
+  background-color: #3b82f6; /* blue-500 */
+  color: var(--color-secondary);
+  padding: var(--spacing-3) var(--spacing-8);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease-in-out;
+  box-shadow: var(--shadow-md);
+}
+
+.print-button:hover {
+  background-color: #2563eb; /* blue-600 */
+  transform: translateY(-2px); /* Effet de soulèvement */
+  box-shadow: var(--shadow-lg);
+}
+
+.invoice-footer {
+  text-align: center;
+  margin-top: var(--spacing-10);
+  padding-top: var(--spacing-6);
+  border-top: 1px solid var(--color-text-lightest); /* Séparateur de pied de page */
+  font-size: var(--font-size-base);
+  color: var(--color-text-medium);
+  font-style: italic;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .invoice-container {
+    padding: var(--spacing-6);
+    border-radius: var(--border-radius-lg);
+  }
+  .invoice-header {
+    flex-direction: column; /* Empile les éléments du header */
+    align-items: flex-start;
+    gap: var(--spacing-2);
+  }
+  .invoice-title {
+    font-size: var(--font-size-3xl);
+  }
+  .invoice-subtitle {
+    font-size: var(--font-size-base);
+  }
+  .invoice-details {
+    flex-direction: column; /* Empile les détails sur les petits écrans */
+    gap: var(--spacing-4);
+    padding: var(--spacing-4);
+  }
+  .invoice-section-title {
+    font-size: var(--font-size-xl);
+    margin-top: var(--spacing-6);
+  }
+  .invoice-table th, .invoice-table td {
+    padding: var(--spacing-2);
+    font-size: var(--font-size-sm);
+  }
+  .invoice-totals {
+    max-width: 100%; /* Prend toute la largeur sur les petits écrans */
+  }
+  .invoice-totals tbody tr td {
+    font-size: var(--font-size-base);
+  }
+  .invoice-totals tbody tr:last-child td {
+    font-size: var(--font-size-xl);
+  }
+  .print-button {
+    padding: var(--spacing-2) var(--spacing-6);
+    font-size: var(--font-size-base);
+  }
+  .invoice-footer {
+    margin-top: var(--spacing-6);
+    padding-top: var(--spacing-4);
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Gestion de l'impression en A4 */
+@media print {
+  @page {
+    size: A4;
+    margin: 1cm; /* Marges pour l'impression */
+  }
+
+  /* Cache tous les éléments du corps par défaut */
+  body * {
+    visibility: hidden;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important; /* Important pour éviter les scrollbars inattendues */
+  }
+
+  /* Rend le conteneur de la facture et son contenu visibles */
+  .invoice-container, .invoice-container * {
+    visibility: visible;
+  }
+
+  /* Positionne la facture pour l'impression A4 */
+  .invoice-container {
+    position: absolute; /* Positionne la facture au début de la page imprimable */
+    left: 0;
+    top: 0;
+    width: 100%; /* S'assure que la facture prend toute la largeur disponible sur la page A4 */
+    max-width: 100%; /* S'assure qu'elle ne déborde pas */
+    margin: 0; /* Supprime les marges du body qui pourraient interférer */
+    padding: 0; /* Supprime le padding du body */
+    box-shadow: none; /* Enlève l'ombre à l'impression */
+    border-radius: 0; /* Enlève les bords arrondis à l'impression */
+    font-size: 10pt; /* Taille de police par défaut pour l'impression */
+  }
+
+  /* Cache les boutons d'action spécifiques à la facture lors de l'impression */
+  .print-button, .btn-primary { /* Assurez-vous que tous les boutons non pertinents sont cachés */
+    display: none;
+  }
+
+  /* Ajustements spécifiques pour l'impression */
+  .invoice-header,
+  .invoice-details,
+  .invoice-section-title,
+  .invoice-table,
+  .invoice-totals,
+  .invoice-footer {
+    margin-bottom: var(--spacing-4); /* Réduit les marges pour l'impression */
+    padding-bottom: var(--spacing-2);
+  }
+
+  .invoice-table th,
+  .invoice-table td {
+    padding: var(--spacing-2); /* Réduit le padding des cellules de table */
+  }
+
+  .invoice-totals tbody tr td {
+    font-size: 9pt; /* Ajuste la taille des totaux pour l'impression */
+  }
+
+  .invoice-totals tbody tr:last-child td {
+    font-size: 11pt; /* Ajuste la taille du total final pour l'impression */
+  }
+
+  .invoice-footer {
+    margin-top: var(--spacing-4);
+    font-size: 8pt;
+  }
+
+  .error-message {
+    display: none; /* Cache les messages d'erreur à l'impression */
+  }
+}

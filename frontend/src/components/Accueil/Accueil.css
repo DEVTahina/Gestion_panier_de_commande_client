@@ -1,0 +1,282 @@
+/* src/components/Accueil/Accueil.css */
+@import '../../styles/variables.css';
+
+.accueil-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  overflow-x: hidden; 
+}
+
+/* SECTION HÉROÏQUE */
+.accueil-hero-section { /* RENOMMÉ */
+  position: relative;
+  width: 100%;
+  height: 80vh; /* HAUTEUR PLUS GRANDE POUR UN IMPACT VISUEL */
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../../../public/images/product4.jpg') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-secondary);
+  text-align: center;
+  box-shadow: var(--shadow-2xl); /* OMBRE PLUS PROFONDE */
+  margin-bottom: var(--spacing-16); /* PLUS D'ESPACE EN BAS */
+  border-radius: var(--border-radius-xl);
+  overflow: hidden; /* MASQUE LES ÉLÉMENTS QUI DÉBORDENT LORS DES ANIMATIONS */
+}
+
+.accueil-hero-content { /* RENOMMÉ */
+  padding: var(--spacing-8);
+  max-width: 900px; /* LARGEUR MAXIMALE LÉGÈREMENT AUGMENTÉE */
+  opacity: 0; /* POUR L'ANIMATION GSAP INITIALE */
+  transform: translateY(20px); /* POUR L'ANIMATION GSAP INITIALE */
+}
+
+.accueil-hero-title {
+  /* STYLES H1 AVANCÉS ET MODERNES */
+  font-size: 4rem; /* Démarrage large */
+  font-weight: 900; /* Plus gras encore */
+  margin-bottom: var(--spacing-4);
+  color: transparent; /* Rend le texte transparent pour le dégradé */
+  background-image: linear-gradient(45deg, var(--color-primary-light), var(--color-primary-hover), var(--color-primary)); /* Dégradé de couleurs */
+  -webkit-background-clip: text; /* Applique le dégradé au texte */
+  background-clip: text; /* Standard */
+  text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5); /* Ombre plus prononcée pour la profondeur */
+  letter-spacing: 0.05em; /* Léger espacement entre les lettres */
+  line-height: 1.1; /* Ajuste la hauteur de ligne */
+  transition: all 0.4s ease-in-out; /* Ajout d'une transition pour les effets de survol */
+  animation: pulseText 2s infinite alternate ease-in-out; /* AJOUTÉ: Animation infinie */
+}
+
+/* Effet de survol sur le titre (peut être retiré si non souhaité) */
+.accueil-hero-title:hover {
+    transform: translateX(-50px) scale(1.9); /* Léger mouvement et agrandissement */
+    text-shadow: 6px 6px 12px rgba(0, 0, 0, 0.7); /* Ombre plus intense au survol */
+}
+
+/* AJOUTÉ: Keyframes pour l'animation infinie du titre */
+@keyframes pulseText {
+  0% {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+    transform: scale(1.05);
+  }
+  50% {
+    text-shadow: 6px 6px 12px rgba(0, 0, 0, 0.7);
+    transform: scale(1.08); /* Léger agrandissement */
+  }
+  100% {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+    transform: scale(1.1);
+  }
+}
+
+.accueil-hero-buttons { /* RENOMMÉ */
+  padding-top: 5rem;
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-6); /* PLUS D'ESPACE ENTRE LES BOUTONS */
+}
+
+
+.accueil-btn-primary, .accueil-btn-secondary { /* RENOMMÉES */
+  padding: var(--spacing-4) var(--spacing-8); /* PLUS DE REMBOURRAGE */
+  border-radius: var(--border-radius-lg); /* PLUS D'ARRONDI */
+  font-weight: 700; /* PLUS BOLD */
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* TRANSITION PLUS LISSE */
+  box-shadow: var(--shadow-md); /* OMBRE PAR DÉFAUT */
+  border: none; /* ENLÈVE LA BORDURE PAR DÉFAUT DES BOUTONS HTML */
+}
+
+.accueil-btn-primary { /* RENOMMÉ */
+  background-color: var(--color-primary);
+  color: var(--color-background-dark); /* TEXTE SOMBRE SUR BOUTON PRINCIPAL */
+}
+
+.accueil-btn-primary:hover { /* RENOMMÉ */
+  background-color: var(--color-primary-hover);
+  transform: translateY(-3px); /* LÉGER DÉPLACEMENT VERS LE HAUT AU SURVOL */
+  box-shadow: var(--shadow-lg); /* OMBRE PLUS GRANDE AU SURVOL */
+}
+
+.accueil-btn-secondary { /* RENOMMÉ */
+  background-color: transparent;
+  color: var(--color-secondary);
+  border: 2px solid var(--color-secondary); /* BORDURE BLANCHE POUR LE SECONDAIRE */
+}
+
+.accueil-btn-secondary:hover { /* RENOMMÉ */
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* SECTION À PROPOS */
+.accueil-about-section { /* RENOMMÉ */
+  max-width: 1000px; /* AUGMENTE LA LARGEUR */
+  margin: var(--spacing-16) auto; /* PLUS D'ESPACE VERTICAL */
+  padding: var(--spacing-12); /* PLUS DE REMBOURRAGE */
+  background-color: var(--color-secondary);
+  border-radius: var(--border-radius-xl); /* PLUS D'ARRONDI */
+  box-shadow: var(--shadow-xl); /* OMBRE PLUS PRONONCÉE */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8); /* PLUS D'ESPACE ENTRE LES ÉLÉMENTS */
+}
+
+.accueil-about-content { /* RENOMMÉ */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.accueil-about-image { /* RENOMMÉ */
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-lg);
+  margin-top: var(--spacing-8);
+  object-fit: cover;
+  transform: scale(0.95); /* LÉGÈREMENT PLUS PETIT POUR L'EFFET INITIAL DE GSAP */
+  opacity: 0; /* POUR L'ANIMATION GSAP */
+}
+
+/* STYLES DE SECTION GÉNÉRAUX */
+.accueil-section-heading { /* RENOMMÉ */
+  font-size: var(--font-size-4xl); /* TITRE DE SECTION PLUS GRAND */
+  font-weight: 800;
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-4);
+}
+
+.accueil-section-heading-white { /* RENOMMÉ */
+  font-size: var(--font-size-4xl);
+  font-weight: 800;
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-4);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.accueil-section-description { /* RENOMMÉ */
+  font-size: var(--font-size-xl); /* DESCRIPTION PLUS GRANDE */
+  color: var(--color-text-medium);
+  line-height: 1.8; /* MEILLEURE LISIBILITÉ */
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.accueil-section-description-white { /* RENOMMÉ */
+  font-size: var(--font-size-xl);
+  color: var(--color-text-lightest);
+  line-height: 1.8;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* SECTION D'APPEL À L'ACTION */
+.accueil-call-to-action-section { /* RENOMMÉ */
+  width: 100%;
+  background: linear-gradient(to right, var(--color-primary-hover), var(--color-primary)); /* DÉGRADÉ POUR LE CTA */
+  color: var(--color-secondary);
+  text-align: center;
+  padding: var(--spacing-16); /* PLUS DE REMBOURRAGE */
+  border-radius: var(--border-radius-xl);
+  margin-top: var(--spacing-16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  box-shadow: var(--shadow-2xl);
+}
+
+.accueil-btn-secondary-white { /* RENOMMÉ */
+  background-color: var(--color-secondary);
+  color: var(--color-primary-hover); /* COULEUR PRINCIPALE POUR LE TEXTE */
+  border: 2px solid var(--color-secondary);
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--border-radius-lg);
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: var(--shadow-md);
+}
+
+.accueil-btn-secondary-white:hover { /* RENOMMÉ */
+  background-color: var(--color-primary-lighter);
+  color: var(--color-primary-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* AJUSTEMENTS RESPONSIVES */
+@media (max-width: 1024px) { /* POUR LES TABLETTES ET PLUS PETITS */
+  .accueil-hero-section {
+    height: 70vh;
+  }
+  .accueil-hero-title {
+    font-size: var(--font-size-4xl);
+  }
+  .accueil-hero-subtitle {
+    font-size: var(--font-size-xl);
+  }
+  .accueil-section-heading, .accueil-section-heading-white {
+    font-size: var(--font-size-3xl);
+  }
+  .accueil-section-description, .accueil-section-description-white {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (max-width: 768px) { /* POUR LES SMARTPHONES */
+  .accueil-hero-section {
+    height: 60vh;
+    margin-bottom: var(--spacing-8);
+  }
+  .accueil-hero-content {
+    padding: var(--spacing-4);
+  }
+  .accueil-hero-title {
+    font-size: var(--font-size-3xl);
+  }
+  .accueil-hero-subtitle {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-6);
+  }
+  .accueil-hero-buttons {
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+  .accueil-btn-primary, .accueil-btn-secondary, .accueil-btn-secondary-white {
+    width: 80%; /* PREND PLUS DE LARGEUR SUR LES PETITS ÉCRANS */
+    margin: 0 auto;
+    padding: var(--spacing-3) var(--spacing-6);
+  }
+  .accueil-about-section, .accueil-call-to-action-section {
+    padding: var(--spacing-8);
+    margin: var(--spacing-8) auto;
+  }
+  .accueil-section-heading, .accueil-section-heading-white {
+    font-size: var(--font-size-2xl);
+  }
+  .accueil-section-description, .accueil-section-description-white {
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (max-width: 480px) { /* POUR LES TRÈS PETITS ÉCRANS */
+  .accueil-hero-section {
+    height: 50vh;
+  }
+  .accueil-hero-title {
+    font-size: var(--font-size-2xl);
+  }
+  .accueil-hero-subtitle {
+    font-size: var(--font-size-sm);
+  }
+  .accueil-btn-primary, .accueil-btn-secondary, .accueil-btn-secondary-white {
+    width: 90%;
+  }
+}

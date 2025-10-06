@@ -1,0 +1,464 @@
+/* src/components/AllProductsPage/AllProductsPage.css */
+@import '../../styles/variables.css'; /* Importe les variables CSS globales */
+
+.all-products-page-container {
+  max-width: 1280px;
+  margin: var(--spacing-8) auto; /* Marge supérieure et inférieure automatique, centrée */
+  padding: var(--spacing-4);
+  background-color: var(--color-secondary); /* Fond blanc */
+  border-radius: var(--border-radius-xl); /* Bords plus arrondis pour un look moderne */
+  box-shadow: var(--shadow-lg); /* Ombre plus prononcée pour un effet "flottant" */
+  min-height: 70vh; /* S'assure que la page a une hauteur minimale */
+  display: flex;
+  flex-direction: column;
+}
+
+.page-title {
+  font-size: var(--font-size-4xl);
+  font-weight: bold;
+  color: var(--color-primary); /* Couleur principale pour le titre */
+  margin-bottom: var(--spacing-4);
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* Petite ombre pour le titre */
+}
+
+.page-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-medium);
+  text-align: center;
+  margin-bottom: var(--spacing-8);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.products-layout {
+  display: flex;
+  gap: var(--spacing-8);
+  flex-direction: column; /* Par défaut, les éléments sont empilés verticalement */
+}
+
+/* Sidebar styles (réutilisation des styles de HomePage) */
+.sidebar {
+  width: 100%; /* Pleine largeur sur mobile */
+  background-color: var(--color-background-light);
+  padding: var(--spacing-6);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-section {
+  margin-bottom: var(--spacing-8);
+}
+
+.sidebar-title {
+  font-size: var(--font-size-xl); /* Légèrement plus grand */
+  font-weight: 700; /* Plus gras */
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-4);
+  padding-bottom: var(--spacing-2);
+  border-bottom: 1px solid var(--color-text-lightest);
+}
+
+/* Search Input */
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-text-lightest);
+  border-radius: var(--border-radius-md);
+  overflow: hidden; /* Pour que le bouton soit à l'intérieur des bords arrondis */
+}
+
+.search-input {
+  flex-grow: 1;
+  padding: var(--spacing-3); /* Un peu plus de padding */
+  border: none; /* Supprime la bordure par défaut de l'input */
+  outline: none;
+  font-size: var(--font-size-base);
+  color: var(--color-text-dark);
+}
+
+.search-input:focus {
+  box-shadow: none; /* La bordure est sur le wrapper */
+}
+
+.search-button {
+  background-color: transparent;
+  border: none;
+  padding: var(--spacing-3);
+  color: var(--color-primary); /* Icône de recherche colorée */
+  cursor: pointer;
+  transition: color var(--transition-duration);
+}
+
+.search-button:hover {
+  color: var(--color-primary-hover);
+}
+
+
+/* Categories */
+.category-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-2) 0;
+  border-bottom: 1px solid var(--color-text-lightest);
+}
+
+.category-button {
+  background: none;
+  border: none;
+  font-size: var(--font-size-base);
+  color: var(--color-text-medium);
+  cursor: pointer;
+  transition: color var(--transition-duration);
+  text-align: left;
+  flex-grow: 1; /* Permet au bouton de prendre de l'espace */
+}
+
+.category-button:hover {
+  color: var(--color-primary);
+}
+
+.category-button.active {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.category-count {
+  background-color: var(--color-primary-lighter);
+  color: var(--color-primary);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--border-radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+/* Price Filter */
+.price-filter-controls {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-4);
+  gap: var(--spacing-4);
+}
+
+.price-filter-display {
+  flex-grow: 1;
+  border: 1px solid var(--color-text-lightest);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-2) var(--spacing-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-medium);
+  background-color: var(--color-secondary); /* Fond blanc pour l'affichage */
+}
+
+.price-range-slider-wrapper {
+  padding: 0 var(--spacing-1); /* Petit padding horizontal */
+}
+
+.price-range-slider {
+  width: 100%;
+  height: var(--spacing-2);
+  background-color: var(--color-text-lightest);
+  border-radius: var(--border-radius-lg);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: grab;
+  transition: background-color var(--transition-duration);
+}
+
+.price-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--border-radius-full);
+  background: var(--color-primary);
+  cursor: grab;
+  margin-top: -0.25rem;
+  box-shadow: var(--shadow-sm); /* Ajoute une petite ombre au curseur */
+}
+
+.price-range-slider::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--border-radius-full);
+  background: var(--color-primary);
+  cursor: grab;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Top Products */
+.top-product-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) 0;
+  border-bottom: 1px solid var(--color-text-lightest);
+}
+
+.top-product-image {
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+  border-radius: var(--border-radius-md);
+}
+
+.top-product-name {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-dark);
+}
+
+.top-product-price {
+  color: var(--color-primary);
+  font-weight: 500;
+  margin-left: auto; /* Aligne le prix à droite */
+}
+
+/* Tags */
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.tag-button {
+  background-color: var(--color-background-light);
+  color: var(--color-text-medium);
+  padding: var(--spacing-1) var(--spacing-3);
+  font-size: var(--font-size-xs);
+  border-radius: var(--border-radius-full);
+  transition: all var(--transition-duration);
+  cursor: pointer;
+  border: 1px solid var(--color-text-lightest); /* Bordure pour les tags */
+}
+
+.tag-button:hover {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  border-color: var(--color-primary);
+}
+
+/* Products Grid Main Area */
+.products-grid-main {
+  width: 100%; /* w-full */
+  position: relative; /* Pour l'overlay de chargement */
+}
+
+.products-grid-header {
+  display: flex;
+  flex-direction: column; /* Empile sur mobile */
+  justify-content: space-between;
+  align-items: flex-start; /* Aligne au début */
+  margin-bottom: var(--spacing-6);
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+  background-color: var(--color-background-light);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.results-text {
+  font-size: var(--font-size-base); /* Taille normale */
+  color: var(--color-text-medium);
+}
+
+/* Dropdown de tri */
+.sort-dropdown-wrapper {
+  position: relative;
+  width: 100%; /* Pleine largeur sur mobile */
+  max-width: 14rem; /* Limite la largeur sur les écrans plus grands */
+}
+
+.sort-dropdown-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--color-text-lightest);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-2) var(--spacing-4);
+  width: 100%;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-medium);
+  background-color: var(--color-secondary);
+  cursor: pointer;
+  transition: all var(--transition-duration);
+}
+
+.sort-dropdown-button:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary-light);
+}
+
+.sort-dropdown-icon {
+  margin-left: var(--spacing-2);
+  transition: transform var(--transition-duration);
+}
+
+.sort-dropdown-button .fa-chevron-up {
+  transform: rotate(180deg);
+}
+
+.sort-dropdown-menu {
+  position: absolute;
+  z-index: 10;
+  margin-top: var(--spacing-1);
+  width: 100%;
+  background-color: var(--color-secondary);
+  border: 1px solid var(--color-background-light);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden; /* Pour les bords arrondis des éléments internes */
+}
+
+.sort-dropdown-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sort-dropdown-item-button {
+  display: block;
+  padding: var(--spacing-2) var(--spacing-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-dark);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: background-color var(--transition-duration), color var(--transition-duration);
+}
+
+.sort-dropdown-item-button:hover {
+  background-color: var(--color-primary-lighter);
+  color: var(--color-primary);
+}
+
+/* Products Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adaptatif */
+  gap: var(--spacing-6); /* Espacement entre les cartes de produit */
+}
+
+.no-products-message {
+  text-align: center;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-medium);
+  padding: var(--spacing-8);
+  grid-column: 1 / -1; /* Prend toute la largeur de la grille */
+  border: 1px dashed var(--color-text-lightest);
+  border-radius: var(--border-radius-md);
+  margin-top: var(--spacing-6);
+}
+
+.error-message {
+  color: var(--color-red-600);
+  background-color: var(--color-red-100);
+  padding: var(--spacing-4);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--spacing-6);
+  text-align: center;
+  grid-column: 1 / -1; /* Prend toute la largeur de la grille */
+  font-weight: 500;
+}
+
+/* Pagination */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-12);
+}
+
+.pagination-buttons {
+  display: flex;
+  gap: var(--spacing-1);
+}
+
+.pagination-button {
+  background-color: var(--color-background-light); /* Fond clair par défaut */
+  color: var(--color-text-medium);
+  width: 2.5rem; /* Taille un peu plus grande pour les boutons */
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  border: 1px solid var(--color-text-lightest);
+  font-size: var(--font-size-base);
+  transition: all var(--transition-duration);
+}
+
+.pagination-button:hover:not(.inactive) {
+  background-color: var(--color-primary-lighter);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.pagination-button.inactive {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  border-color: var(--color-primary);
+  cursor: default;
+}
+
+.pagination-dots {
+  color: var(--color-text-medium);
+  padding: 0 var(--spacing-2);
+  display: flex;
+  align-items: center;
+}
+
+/* Overlay de chargement */
+.products-grid-overlay {
+  position: absolute; /* Positionne l'overlay au-dessus de la grille */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.7); /* Fond semi-transparent */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50; /* S'assure qu'il est au-dessus du contenu */
+  border-radius: var(--border-radius-md); /* Correspond aux bords de la grille */
+}
+
+
+/* Responsive pour les tablettes et ordinateurs */
+@media (min-width: 768px) {
+  .products-layout {
+    flex-direction: row; /* La sidebar et la grille sont côte à côte */
+  }
+
+  .sidebar {
+    flex: 0 0 280px; /* Largeur fixe pour la sidebar */
+    position: sticky; /* Rendre la sidebar "collante" */
+    top: calc(var(--spacing-5) * 2 + 32px); /* Ajuster en fonction de la hauteur de votre header */
+    height: fit-content; /* S'adapte au contenu */
+  }
+
+  .products-grid-main {
+    flex-grow: 1; /* La grille prend l'espace restant */
+  }
+
+  .products-grid-header {
+    flex-direction: row; /* Remet le header en ligne */
+    align-items: center; /* Centre verticalement */
+  }
+
+  .sort-dropdown-wrapper {
+    width: 14rem; /* Revert à la largeur fixe */
+  }
+}
+
+/* Responsive pour les grands écrans */
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 colonnes sur grand écran */
+  }
+}

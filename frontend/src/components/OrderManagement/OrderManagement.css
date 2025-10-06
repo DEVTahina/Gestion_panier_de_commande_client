@@ -1,0 +1,179 @@
+/* src/components/OrderManagement/OrderManagement.css */
+@import '../../styles/variables.css';
+
+.order-management-container {
+  max-width: 1280px;
+  margin: var(--spacing-8) auto;
+  padding: var(--spacing-4);
+  background-color: var(--color-secondary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.order-management-title {
+  font-size: var(--font-size-3xl);
+  font-weight: bold;
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-8);
+  text-align: center;
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--spacing-6);
+}
+
+.order-table th, .order-table td {
+  border: 1px solid var(--color-background-light);
+  padding: var(--spacing-3);
+  text-align: left;
+  font-size: var(--font-size-sm);
+}
+
+.order-table th {
+  background-color: var(--color-background-light);
+  color: var(--color-text-dark);
+  font-weight: 600;
+}
+
+.order-table td {
+  color: var(--color-text-medium);
+}
+
+.order-status-select {
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-text-lightest);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  outline: none;
+}
+
+.order-status-select.en_attente { background-color: #fef9c3; color: #a16207; } /* yellow-100, yellow-700 */
+.order-status-select.en_preparation { background-color: #dbeafe; color: #1d4ed8; } /* blue-100, blue-700 */
+.order-status-select.expediee { background-color: #dcfce7; color: #16a34a; } /* green-100, green-700 */
+.order-status-select.livree { background-color: #bfdbfe; color: #1e40af; } /* blue-200, blue-800 */
+.order-status-select.annulee { background-color: #fee2e2; color: #dc2626; } /* red-100, red-600 */
+
+
+.delete-order-button {
+  margin-left: 2rem;
+  background-color: var(--color-red-600); /* blue-400 */
+  color: var(--color-secondary);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  border: none;
+  font-size: var(--font-size-sm);
+  transition: background-color var(--transition-duration);
+}
+
+.delete-order-button:hover {
+  background-color: #f33a0c; /* blue-500 */
+}
+
+
+.view-invoice-button {
+  background-color: #60a5fa; /* blue-400 */
+  color: var(--color-secondary);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  border: none;
+  font-size: var(--font-size-sm);
+  transition: background-color var(--transition-duration);
+}
+
+.view-invoice-button:hover {
+  background-color: #3b82f6; /* blue-500 */
+}
+
+
+* NOUVEAU STYLE POUR LE BOUTON DE SUPPRESSION */
+.delete-order-button {
+  background-color: var(--color-red-600);
+  color: var(--color-secondary);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  border: none;
+  font-size: var(--font-size-sm);
+  transition: background-color var(--transition-duration);
+  margin-left: var(--spacing-2); /* Pour espacer du bouton Voir Facture */
+}
+
+.delete-order-button:hover {
+  background-color: #ef4444; /* red-500 */
+}
+
+/* Styles pour la modale de confirmation */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--color-secondary);
+  padding: var(--spacing-8);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 28rem; /* max-w-md */
+  text-align: center;
+  position: relative;
+}
+
+.modal-title {
+  font-size: var(--font-size-2xl);
+  font-weight: bold;
+  color: var(--color-text-dark);
+  margin-bottom: var(--spacing-4);
+}
+
+.modal-message {
+  font-size: var(--font-size-base);
+  color: var(--color-text-medium);
+  margin-bottom: var(--spacing-6);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-4);
+}
+
+.modal-confirm-button, .modal-cancel-button {
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--border-radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition-duration);
+}
+
+.modal-confirm-button {
+  background-color: var(--color-red-600);
+  color: var(--color-secondary);
+}
+
+.modal-confirm-button:hover {
+  background-color: #ef4444;
+}
+
+.modal-cancel-button {
+  background-color: var(--color-text-light);
+  color: var(--color-secondary);
+}
+
+.modal-cancel-button:hover {
+  background-color: var(--color-text-medium);
+}
